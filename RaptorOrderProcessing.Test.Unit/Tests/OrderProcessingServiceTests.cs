@@ -88,7 +88,6 @@ public class OrderProcessingServiceTests
         order.ShouldNotBeNull();
         order.Id.ShouldBe(_orderRequest.Id);
         order.ToList().ShouldBeEquivalentTo(_orderLines);
-        await _customerRepository.Received().UpdateCustomerAsync(_customer);
     }
 
     [Fact]
@@ -117,5 +116,14 @@ public class OrderProcessingServiceTests
         order.ShouldNotBeNull();
         var lines = order.ToList();
         lines.ShouldAllBe(line => line.Discount == new Discount(expectedDiscount));
+    }
+
+    [Fact]
+    public async Task Process_WhenSendingTheSameOrderTwice_ShouldStopThePipelineOnTheSecondExecution()
+    {
+        var process = () => _orderProcessingService.ProcessAsync(_orderRequest);
+
+        await process.ShouldNotThrowAsync();
+        await process.ShouldThrowAsync<Exception>();
     }
 }

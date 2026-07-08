@@ -8,8 +8,15 @@ public class InMemoryOrderRepository : IOrderRepository
 
     public Task StoreAsync(ICustomer customer, IOrder order)
     {
-        _orders[(customer.Email, order.Id)] = order;
+        _orders.Add((customer.Email, order.Id), order);
 
         return Task.CompletedTask;
+    }
+
+    public Task<IOrder?> GetAsync(ICustomer customer, string orderId)
+    {
+        _orders.TryGetValue((customer.Email, orderId), out var order);
+
+        return Task.FromResult(order);
     }
 }

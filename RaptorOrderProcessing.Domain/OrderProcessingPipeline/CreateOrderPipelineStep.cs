@@ -12,6 +12,10 @@ public class CreateOrderPipelineStep(IItemRepository itemRepository, IOrderRepos
         var orderRequest = orderContext.OrderRequest;
         var customer = orderContext.Customer;
 
+        var existingOrder = await orderRepository.GetAsync(customer, orderContext.OrderRequest.Id);
+        if (existingOrder != null)
+            throw new ArgumentException("Order already exists");
+
         var lines = await itemRepository.GetOrderLinesAsync(orderRequest.Lines);
         var order = new Order(orderRequest.Id, lines);
 
