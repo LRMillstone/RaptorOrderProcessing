@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/MetaFiles/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Notes.md" />
+  </Folder>
+  <Project Path="RaptorOrderProcessing.Domain/RaptorOrderProcessing.Domain.csproj" />
+  <Project Path="RaptorOrderProcessing.Test.Unit/RaptorOrderProcessing.Test.Unit.csproj" />
+</Solution>
